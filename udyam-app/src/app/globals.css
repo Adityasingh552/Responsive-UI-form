@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────
+   Udyam Registration — Global Styles
+   
+   Government color scheme matching the official Udyam portal:
+   Primary Blue: #2a5f9f
+   Primary Light: #5c88f2
+   Top Bar: #1a3a6a
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ── CSS Variables ────────────────────────────────────────────────── */
+:root {
+  --primary: #2a5f9f;
+  --primary-light: #5c88f2;
+  --primary-dark: #1e4b80;
+  --top-bar: #1a3a6a;
+  --accent: #f1ee26;
+  --error: #dc2626;
+  --success: #16a34a;
+  --surface: #ffffff;
+  --bg: #f0f4f8;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+/* ── Input Focus Glow (matches Udyam's animation) ─────────────────── */
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  animation: input-glow 1.5s infinite alternate;
+}
+
+@keyframes input-glow {
+  from {
+    box-shadow: 0 0 4px var(--primary-light);
+  }
+  to {
+    box-shadow: 0 0 12px var(--primary-light);
+  }
+}
+
+/* ── Fade-in animation for error messages ─────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ── Checkbox styling ─────────────────────────────────────────────── */
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+/* ── Scrollbar styling (webkit) ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Toast overrides ──────────────────────────────────────────────── */
+.react-hot-toast {
+  font-family: "Inter", system-ui, sans-serif !important;
+}
